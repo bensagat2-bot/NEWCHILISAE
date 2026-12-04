@@ -5013,9 +5013,12 @@ local Main = function(A, q, f)
     qA.at = 0;
   end
   local qA = os.clock();
-  n(E.CharacterAdded, function()
-    qA = os.clock();
-  end);
+  local chilliLocal = e.LocalPlayer;
+  if chilliLocal and typeof(chilliLocal.CharacterAdded) == "RBXScriptSignal" then
+    n(chilliLocal.CharacterAdded, function()
+      qA = os.clock();
+    end);
+  end
   local fA, AA = {on = false}, {last = "-", placed = 0, hatched = 0};
   b[42] = AA;
   b[21] = function(AA)
